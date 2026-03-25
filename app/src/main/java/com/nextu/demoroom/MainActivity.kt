@@ -19,11 +19,10 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            val db = Room.databaseBuilder(applicationContext, AppDb::class.java,"db").build()
-            val dao = db.dao()
+        val db = Room.databaseBuilder(applicationContext, AppDb::class.java,"db").build()
+        val dao = db.dao()
 
+        setContent {
             val tasks by dao.getAll().collectAsState(initial = emptyList())
             val scope = rememberCoroutineScope()
             var text by remember { mutableStateOf("") }
